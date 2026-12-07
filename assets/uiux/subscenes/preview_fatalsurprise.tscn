@@ -1,0 +1,198 @@
+[gd_scene load_steps=20 format=3 uid="uid://6yvy4l3g3sjd"]
+
+[ext_resource type="Shader" path="res://assets/scenes/Sh_SurpriseBarLG.gdshader" id="1_u8hi8"]
+[ext_resource type="Texture2D" uid="uid://dgxjt607jo5pj" path="res://assets/uiux/session_themes/Fatal Surprise/T_SurpriseBarsLG_D.tga" id="2_ql8mh"]
+[ext_resource type="Shader" path="res://assets/scenes/Sh_SurpriseBarME.gdshader" id="3_shrcq"]
+[ext_resource type="Texture2D" uid="uid://l6o4u1qrjesg" path="res://assets/uiux/session_themes/Fatal Surprise/T_SurpriseBarsME_D.tga" id="4_w0a8s"]
+[ext_resource type="Shader" path="res://assets/scenes/Sh_SurpriseBarSM.gdshader" id="5_t6of4"]
+[ext_resource type="Texture2D" uid="uid://0hbwv1q4rhkl" path="res://assets/uiux/session_themes/Fatal Surprise/T_SurpriseBarsSM_D.tga" id="6_m4i6g"]
+[ext_resource type="Texture2D" uid="uid://7ulr3mymrlbg" path="res://assets/uiux/session_themes/Fatal Surprise/T_status_skip_surprise_D.tga" id="7_j0x2h"]
+[ext_resource type="Texture2D" uid="uid://bwuuulypnbap6" path="res://assets/uiux/session_themes/Fatal Surprise/T_status_incorrect_surprise_D.tga" id="8_pm4xy"]
+[ext_resource type="Texture2D" uid="uid://crm6atqtw8inu" path="res://assets/uiux/session_themes/Fatal Surprise/T_status_correct_surprise_D.tga" id="9_osg2q"]
+[ext_resource type="LabelSettings" uid="uid://c7cxcedfmxuae" path="res://assets/uiux/session_themes/Fatal Surprise/label_Surprise_Score.tres" id="10_7f1on"]
+[ext_resource type="Texture2D" uid="uid://2vlcgwgqgww2" path="res://assets/uiux/session_themes/Fatal Surprise/T_playerSplash_D.tga" id="11_b7jyo"]
+[ext_resource type="FontFile" uid="uid://cctkma5i2dsgs" path="res://assets/uiux/session_themes/default/chalkiez.otf" id="12_257e0"]
+[ext_resource type="LabelSettings" uid="uid://c7s51sn55nllk" path="res://assets/uiux/session_themes/Fatal Surprise/label_Surprise_ActivePlayer_default.tres" id="13_jpj7o"]
+[ext_resource type="Texture2D" uid="uid://7x273bbaker3" path="res://assets/uiux/session_themes/T_KB1_D.tga" id="14_tpq7k"]
+[ext_resource type="Theme" uid="uid://c5eb1h0g5m2mr" path="res://assets/uiux/session_themes/Fatal Surprise/surprise_answerA.tres" id="15_tby1v"]
+[ext_resource type="LabelSettings" uid="uid://lhxb1b85317h" path="res://assets/uiux/session_themes/Fatal Surprise/label_Surprise_BodyQ.tres" id="16_kiobf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_thkfk"]
+shader = ExtResource("1_u8hi8")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cpiu2"]
+shader = ExtResource("3_shrcq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tryh7"]
+shader = ExtResource("5_t6of4")
+
+[node name="PreviewFatalsurprise" type="Control"]
+clip_contents = true
+layout_mode = 3
+anchor_right = 0.183
+anchor_bottom = 0.185
+offset_right = 0.639984
+offset_bottom = 0.199997
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(350, 200)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_right = 174.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.190762, 0.190762, 0.190762, 1)
+
+[node name="status_row" type="HBoxContainer" parent="."]
+offset_left = 12.0
+offset_top = 104.0
+offset_right = 340.0
+offset_bottom = 147.0
+theme_override_constants/separation = 8
+
+[node name="status_a" type="TextureRect" parent="status_row"]
+self_modulate = Color(1, 1, 1, 0.235294)
+layout_mode = 2
+texture = ExtResource("7_j0x2h")
+stretch_mode = 3
+
+[node name="status_b" type="TextureRect" parent="status_row"]
+self_modulate = Color(1, 1, 1, 0.235294)
+layout_mode = 2
+texture = ExtResource("8_pm4xy")
+stretch_mode = 3
+
+[node name="status_c" type="TextureRect" parent="status_row"]
+self_modulate = Color(1, 1, 1, 0.235294)
+layout_mode = 2
+texture = ExtResource("9_osg2q")
+stretch_mode = 3
+
+[node name="score" type="Label" parent="status_row"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "1234567890"
+label_settings = ExtResource("10_7f1on")
+
+[node name="splash_p1" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 120.0
+offset_right = -193.0
+texture = ExtResource("11_b7jyo")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="player_name" type="Label" parent="."]
+offset_left = 15.0
+offset_top = 147.0
+offset_right = 122.0
+offset_bottom = 188.0
+theme_override_fonts/font = ExtResource("12_257e0")
+theme_override_font_sizes/font_size = 48
+text = "p1Name
+"
+label_settings = ExtResource("13_jpj7o")
+
+[node name="answer_pair1" type="HBoxContainer" parent="."]
+offset_left = 57.0
+offset_top = 46.0
+offset_right = 291.0
+offset_bottom = 96.0
+
+[node name="a1_icon" type="TextureRect" parent="answer_pair1"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("14_tpq7k")
+expand_mode = 1
+
+[node name="a1" type="Button" parent="answer_pair1"]
+layout_mode = 2
+focus_neighbor_left = NodePath("../../answer_pair4/a4")
+focus_neighbor_top = NodePath("../../answer_pair4/a4")
+focus_neighbor_right = NodePath("../../answer_pair2/a2")
+focus_neighbor_bottom = NodePath("../../answer_pair2/a2")
+theme = ExtResource("15_tby1v")
+text = "answer_one"
+
+[node name="question_body" type="Label" parent="."]
+custom_minimum_size = Vector2(325, 175)
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 344.0
+offset_bottom = 192.0
+text = "Displaying Preview"
+label_settings = ExtResource("16_kiobf")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BarsLG" type="TextureRect" parent="."]
+self_modulate = Color(1, 1, 1, 0.294118)
+material = SubResource("ShaderMaterial_thkfk")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -133.006
+offset_top = -268.0
+offset_right = 303.994
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.349066
+texture = ExtResource("2_ql8mh")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="BarsME" type="TextureRect" parent="."]
+self_modulate = Color(1, 1, 1, 0.294118)
+material = SubResource("ShaderMaterial_cpiu2")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -143.006
+offset_top = -226.0
+offset_right = 281.994
+offset_bottom = 99.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.349066
+texture = ExtResource("4_w0a8s")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="BarsSM" type="TextureRect" parent="."]
+self_modulate = Color(1, 1, 1, 0.294118)
+material = SubResource("ShaderMaterial_tryh7")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -133.006
+offset_top = -221.0
+offset_right = 282.994
+offset_bottom = 109.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.349066
+texture = ExtResource("6_m4i6g")
+expand_mode = 1
+stretch_mode = 1

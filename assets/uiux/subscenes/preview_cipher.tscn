@@ -1,0 +1,144 @@
+[gd_scene load_steps=12 format=3 uid="uid://lkr7ypq5h2dx"]
+
+[ext_resource type="Texture2D" uid="uid://dq2hnijwt0hlh" path="res://assets/uiux/session_themes/Patriotic Cipher/session_bg.tga" id="1_bp1ek"]
+[ext_resource type="LabelSettings" uid="uid://h5ouy4y7120k" path="res://assets/uiux/session_themes/Patriotic Cipher/cipherNumbers.tres" id="2_k5gpi"]
+[ext_resource type="Texture2D" uid="uid://b8inje8jjrna3" path="res://assets/uiux/session_themes/Patriotic Cipher/T_status_skip_patcip.tga" id="3_2gv0p"]
+[ext_resource type="Texture2D" uid="uid://d3d8drdimuvjd" path="res://assets/uiux/session_themes/Patriotic Cipher/T_status_incorrect_patcip.tga" id="4_11dh2"]
+[ext_resource type="Texture2D" uid="uid://b2eg3oa2waadg" path="res://assets/uiux/session_themes/Patriotic Cipher/T_status_correct_patcip.tga" id="5_t8ejd"]
+[ext_resource type="FontFile" uid="uid://nbi3m4mcclyx" path="res://assets/uiux/session_themes/default/Chalk.otf" id="6_lonwx"]
+[ext_resource type="LabelSettings" uid="uid://y3ulyabu6hex" path="res://assets/uiux/session_themes/Patriotic Cipher/label_Cipher_ActivePlayer_default.tres" id="7_uci6x"]
+[ext_resource type="Texture2D" uid="uid://7x273bbaker3" path="res://assets/uiux/session_themes/T_KB1_D.tga" id="8_y4rq4"]
+[ext_resource type="Theme" uid="uid://y23gbxkkoip4" path="res://assets/uiux/session_themes/Patriotic Cipher/cipher_button.tres" id="9_uewnl"]
+[ext_resource type="FontFile" uid="uid://cs4udf4j1csua" path="res://assets/uiux/session_themes/Patriotic Cipher/Conthrax-SemiBold.otf" id="10_xli1t"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1ra0k"]
+font = ExtResource("10_xli1t")
+font_size = 20
+font_color = Color(0, 1, 0.623529, 1)
+
+[node name="PreviewCipher" type="Control"]
+clip_contents = true
+custom_minimum_size = Vector2(350, 200)
+layout_mode = 3
+anchor_right = 0.182
+anchor_bottom = 0.185
+offset_right = 0.559967
+offset_bottom = 0.199997
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="background" type="TextureRect" parent="."]
+clip_contents = true
+custom_minimum_size = Vector2(350, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -100.0
+offset_right = 175.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+texture = ExtResource("1_bp1ek")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="score" type="Label" parent="."]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 124.0
+offset_top = 116.0
+offset_right = -19.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 26
+text = "123456789"
+label_settings = ExtResource("2_k5gpi")
+
+[node name="activePlayer1" type="HBoxContainer" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 8.0
+offset_top = 120.0
+offset_right = 318.0
+offset_bottom = 192.0
+
+[node name="player_case" type="VBoxContainer" parent="activePlayer1"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="status_row" type="HBoxContainer" parent="activePlayer1/player_case"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="status_a" type="TextureRect" parent="activePlayer1/player_case/status_row"]
+self_modulate = Color(1, 1, 1, 0.235294)
+layout_mode = 2
+texture = ExtResource("3_2gv0p")
+stretch_mode = 3
+
+[node name="status_b" type="TextureRect" parent="activePlayer1/player_case/status_row"]
+self_modulate = Color(1, 1, 1, 0.235294)
+layout_mode = 2
+texture = ExtResource("4_11dh2")
+stretch_mode = 3
+
+[node name="status_c" type="TextureRect" parent="activePlayer1/player_case/status_row"]
+self_modulate = Color(1, 1, 1, 0.235294)
+layout_mode = 2
+texture = ExtResource("5_t8ejd")
+stretch_mode = 3
+
+[node name="player_name" type="Label" parent="activePlayer1/player_case"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_lonwx")
+theme_override_font_sizes/font_size = 48
+text = "p1Name
+"
+label_settings = ExtResource("7_uci6x")
+
+[node name="answer_pair1" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 56.0
+offset_right = -71.0
+offset_bottom = -94.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="a1_icon" type="TextureRect" parent="answer_pair1"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("8_y4rq4")
+expand_mode = 1
+
+[node name="a1" type="Button" parent="answer_pair1"]
+layout_mode = 2
+focus_neighbor_left = NodePath("../../answer_pair4/a4")
+focus_neighbor_top = NodePath("../../answer_pair4/a4")
+focus_neighbor_right = NodePath("../../answer_pair2/a2")
+focus_neighbor_bottom = NodePath("../../answer_pair2/a2")
+theme = ExtResource("9_uewnl")
+text = "answer_one"
+
+[node name="question_body" type="Label" parent="."]
+custom_minimum_size = Vector2(350, 175)
+offset_top = 16.0
+offset_right = 350.0
+offset_bottom = 191.0
+text = "Displaying Preview"
+label_settings = SubResource("LabelSettings_1ra0k")
+horizontal_alignment = 1
+autowrap_mode = 2

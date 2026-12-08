@@ -24,6 +24,12 @@ extends Control
 	$quizInterface/session_organizer/CenteredAnswerCategories/ThisOrThat/This/Cat1Button,
 	$quizInterface/session_organizer/CenteredAnswerCategories/ThisOrThat/That/Cat2Button
 ]
+
+@onready var ui_true_false_answers = [
+	$quizInterface/session_organizer/CenteredAnswerCategories/TrueOrFalse/True/TrueButton,
+	$quizInterface/session_organizer/CenteredAnswerCategories/TrueOrFalse/False/FalseButton
+]
+
 @onready var ui_player_names = [
 	$quizInterface/players_region/activePlayer1/player_case/player_name,
 	$quizInterface/players_region/activePlayer2/player_case/player_name,
@@ -34,11 +40,6 @@ extends Control
 	$quizInterface/players_region/activePlayer2/player_case/status_row/score,
 	$quizInterface/players_region/activePlayer3/player_case/status_row/score,
 	$quizInterface/players_region/activePlayer4/player_case/status_row/score]
-@onready var ui_question_answer_buttons = [
-	$quizInterface/session_organizer/VerticalAnswerCategories/MultipleChoice/answer_pair1/a1,
-	$quizInterface/session_organizer/VerticalAnswerCategories/MultipleChoice/answer_pair2/a2,
-	$quizInterface/session_organizer/VerticalAnswerCategories/MultipleChoice/answer_pair3/a3,
-	$quizInterface/session_organizer/VerticalAnswerCategories/MultipleChoice/answer_pair4/a4]
 	
 var surprize_styleBs_a1 = [
 	load("res://assets/uiux/session_themes/Fatal Surprise/surprise_AAH.tres"),
@@ -175,6 +176,7 @@ func _ready():
 	_load_config_settings()
 	_load_icons()
 	
+	_ui_disable_answer_buttons()
 	#_select_music_track()
 	
 	InputDevice.device_changed.connect(_on_device_changed)
@@ -255,6 +257,7 @@ func _input(event):
 func _player_guess(guess):
 	if GameState._can_guess():
 		_player_guess_rpc.rpc_id(1, multiplayer.get_unique_id(), guess)
+		_ui_disable_answer_buttons()
 
 func _player_dropped(mp_id):
 	if GameState._game_started():
@@ -616,6 +619,11 @@ func _sync_quiz_phase(
 	question_answers = q_answers
 	question_type = q_type
 	
+	if GameState.quiz_phase == QUIZSTATE.question:
+		_ui_enable_answer_buttons()
+	else:
+		_ui_disable_answer_buttons()
+	
 	_ui_apply_question_data()
 
 @rpc("authority", "call_local", "reliable")
@@ -907,6 +915,22 @@ func _create_player_statuses_table():
 
 #region quiz ui and animation functions
 #===================================================
+func _ui_enable_answer_buttons():
+	for i in range(ui_multiple_choice_answers.size()):
+		ui_multiple_choice_answers[i].disabled = false
+	for i in range(ui_this_or_that_answers.size()):
+		ui_this_or_that_answers[i].disabled = false
+	for i in range(ui_true_false_answers.size()):
+		ui_true_false_answers[i].disabled = false
+
+func _ui_disable_answer_buttons():
+	for i in range(ui_multiple_choice_answers.size()):
+		ui_multiple_choice_answers[i].disabled = true
+	for i in range(ui_this_or_that_answers.size()):
+		ui_this_or_that_answers[i].disabled = true
+	for i in range(ui_true_false_answers.size()):
+		ui_true_false_answers[i].disabled = true
+
 func _ui_update_player_panels():
 	for i in range(GameState._player_count()):
 		if GameState.playerCardOrder[i] != -1:
@@ -1444,26 +1468,22 @@ func _set_score_increment_label_positions(y_offset: float = 0.0, x_offset: float
 #region answer buttons
 #===================================================
 func _on_a_1_button_down():
-	# TODO: insert sound effect for button selection
-	pass
+	$SFX_Press.play()
 func _on_a_1_button_up():
 	_player_guess(0)
-	
+
 func _on_a_2_button_down():
-	# TODO: insert sound effect for button selection
-	pass
+	$SFX_Press.play()
 func _on_a_2_button_up():
 	_player_guess(1)
 
 func _on_a_3_button_down():
-	# TODO: insert sound effect for button selection
-	pass
+	$SFX_Press.play()
 func _on_a_3_button_up():
 	_player_guess(2)
 	
 func _on_a_4_button_down():
-	# TODO: insert sound effect for button selection
-	pass
+	$SFX_Press.play()
 func _on_a_4_button_up():
 	_player_guess(3)
 #endregion
@@ -1714,3 +1734,6 @@ func _on_return_to_lobby_button_button_up():
 		_server_ending_quiz.rpc()
 	else: 
 		_client_disconnect_from_server()
+
+
+
